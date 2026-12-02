@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.env
+*.db*
+*.sock
+first-probe.json
+cloud-probe-*.json
+slack-webhook
+slack-bot-token
+tunnel-client*
+!.env.example

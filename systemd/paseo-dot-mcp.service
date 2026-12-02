@@ -1,0 +1,18 @@
+[Unit]
+Description=Private Paseo MCP on the server (user Unix socket)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/paseo-dot-mcp
+EnvironmentFile=%h/.config/paseo-dot-mcp/paseo.env
+RuntimeDirectory=paseo-dot-mcp
+RuntimeDirectoryMode=0700
+ExecStart=%h/apps/paseo-dot-mcp/.venv/bin/python -B %h/apps/paseo-dot-mcp/server.py serve --socket %t/paseo-dot-mcp/mcp.sock
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

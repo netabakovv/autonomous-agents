@@ -1,0 +1,11 @@
+[Unit]
+Description=Run one delivery measurement when the Slack webhook is installed
+ConditionPathExists=!%h/.local/state/paseo-slack-wake/first-probe.json
+
+[Path]
+PathChanged=%h/.secrets/paseo-slack-wake/slack-webhook
+PathChanged=%h/.secrets/paseo-slack-wake/slack-bot-token
+Unit=paseo-slack-probe.service
+
+[Install]
+WantedBy=default.target

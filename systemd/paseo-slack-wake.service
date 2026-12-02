@@ -1,0 +1,16 @@
+[Unit]
+Description=Signal completed Paseo replies to Dot via Slack
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/paseo-dot-mcp
+EnvironmentFile=%h/.config/paseo-slack-wake/relay.env
+ExecStart=/usr/bin/env node %h/apps/paseo-dot-mcp/slack-wake.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

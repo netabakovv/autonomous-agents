@@ -1,0 +1,17 @@
+[Unit]
+Description=Allowlisted Paseo Chat API (loopback)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/apps/paseo-dot-mcp
+EnvironmentFile=%h/.config/paseo-slack-wake/relay.env
+EnvironmentFile=%h/.config/paseo-dot-mcp/paseo.env
+ExecStart=/usr/bin/env node %h/apps/paseo-dot-mcp/gateway.mjs
+NoNewPrivileges=yes
+UMask=0077
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

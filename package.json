@@ -1,0 +1,9 @@
+{
+  "name": "paseo-dot-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {"test": "node --test test-slack-wake.mjs test-daemon-rpc.mjs test-gateway.mjs"},
+  "dependencies": {"ws": "8.23.0"}
+}

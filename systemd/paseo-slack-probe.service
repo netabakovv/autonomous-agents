@@ -1,0 +1,16 @@
+[Unit]
+Description=One fresh private reply to measure the Paseo-Slack-Dot path
+After=paseo-slack-wake.service
+Wants=paseo-slack-wake.service
+ConditionPathExists=|%h/.secrets/paseo-slack-wake/slack-webhook
+ConditionPathExists=|%h/.secrets/paseo-slack-wake/slack-bot-token
+ConditionPathExists=!%h/.local/state/paseo-slack-wake/first-probe.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/apps/paseo-dot-mcp
+EnvironmentFile=%h/.config/paseo-slack-wake/relay.env
+ExecStart=/usr/bin/env node %h/apps/paseo-dot-mcp/wake-probe.mjs
+TimeoutStartSec=180
+UMask=0077
+NoNewPrivileges=yes
